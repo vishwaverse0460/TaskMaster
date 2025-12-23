@@ -35,6 +35,7 @@ def home():
     conn.close()
     return render_template('index.html', tasks=tasks)
 
+#For status toggle - 'COMPLETED' / 'PENDING'
 @app.route('/toggleStatus/<int:id>' , methods=['POST'])
 def toggleStatus(id):
     conn = get_db()
