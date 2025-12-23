@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Todo</title>
+    <style>
+        .heading{text-align: center; color: blue;}
+        body { font-family: Arial; margin: 50px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .delete { color: red; }
+        .edit { color: blue; text-decoration: none; }
+        .edit:hover { text-decoration: underline; }
+        input[type="text"] { width: 70%; padding: 10px; }
+        button { padding: 10px 20px; background: #4CAF50; color: white; border: none; }
+        .date { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1 class="heading">Todo List</h1>
+    
+    <!-- ADD TASK FORM -->
+    <form method="POST" action="/">
+        <input type="text" name="content" placeholder="Enter task" required>
+        <button type="submit">Add Task</button>
+    </form>
+    <br><br>
+    
+    <!-- TASKS TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Content</th>
+                <th>Created On</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            
+            <tr>
+                <td>{{ task[0] }}</td>
+                <td>{{ task[1] }}</td>
+                <td class="date">{{ task[2] }}</td>
+                <td>
+                    <a href="/edit/{{ task[0] }}" class="edit">[Edit]</a>
+                    <a href="/delete/{{ task[0] }}" onclick="return confirm('Delete?')" class="delete">[Delete]</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
