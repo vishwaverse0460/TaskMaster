@@ -31,8 +31,10 @@
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Content</th>
+                <th>Task</th>
                 <th>Created On</th>
+                <th>Status</th>
+                <th>Completed On</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -43,6 +45,16 @@
                 <td>{{ task[0] }}</td>
                 <td>{{ task[1] }}</td>
                 <td class="date">{{ task[2] }}</td>
+                <td>
+                    <form method="POST" action="/toggleStatus/{{ task[0] }}" >
+                        <input
+                            type="checkbox"
+                            onchange="this.form.submit()"
+                            {{ 'checked' if task[3]=='COMPLETED' else '' }}
+                        >
+                    </form>
+                </td>
+                <td class="date">{{ task[4] }}</td>
                 <td>
                     <a href="/edit/{{ task[0] }}" class="edit">[Edit]</a>
                     <a href="/delete/{{ task[0] }}" onclick="return confirm('Delete?')" class="delete">[Delete]</a>

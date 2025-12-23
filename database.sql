@@ -1,3 +1,5 @@
+
+/*
 CREATE DATABASE if not exists todoapp;
 USE todoapp;
 
@@ -5,4 +7,22 @@ CREATE TABLE if not exists tasks (
     id INT AUTO_INCREMENT PRIMARY KEY,
     content TEXT NOT NULL,
     created_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- alterations for v2.0
+ALTER TABLE tasks
+    ADD COLUMN status ENUM('PENDING', 'COMPLETED') DEFAULT 'PENDING',
+    ADD COLUMN completed_on TIMESTAMP NULL DEFAULT NULL;
+
+*/
+
+--v2.0
+CREATE DATABASE IF NOT EXISTS todoapp;
+USE todoapp;
+CREATE TABLE IF NOT EXISTS tasks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    content TEXT NOT NULL,
+    created_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status ENUM('PENDING','COMPLETED') DEFAULT 'PENDING',
+    completed_on TIMESTAMP NULL DEFAULT NULL
 );

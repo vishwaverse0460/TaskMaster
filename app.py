@@ -25,15 +25,46 @@ def home():
     if request.method == 'POST':
         # ADD NEW TASK
         content = request.form['content']
-        cursor.execute("INSERT INTO tasks (content) VALUES (%s)", (content,))
+        cursor.execute("INSERT INTO tasks (content, status, completed_on) VALUES (%s, %s, %s)", (content, 'PENDING', None))
         conn.commit()
     
     # GET ALL TASKS
-    cursor.execute("SELECT id, content, created_on FROM tasks ORDER BY id DESC")
+    cursor.execute("SELECT id, content, created_on, status, completed_on FROM tasks ORDER BY id DESC")
     tasks = cursor.fetchall()
     
     conn.close()
     return render_template('index.html', tasks=tasks)
+
+@app.route('/toggleStatus/<int:id>' , methods=['POST'])
+def toggleStatus(id):
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("SELECT status FROM tasks where id= %s",(id,))
+    task = cursor.fetchone()
+
+    if not task:
+        conn.close()
+        return redirect('/')  
+    
+    current_status = task[0]
+    if current_status=='PENDING':
+        toggled_status='COMPLETED'
+        cursor.execute("UPDATE tasks SET status = %s, completed_on= NOW() WHERE id = %s", (toggled_status,id))
+    else:
+        toggled_status='PENDING'
+        cursor.execute("UPDATE tasks SET status = %s, completed_on= NULL WHERE id = %s", (toggled_status,id))
+    '''
+    (OR)
+    toggled_status = 'COMPLTED' if current_status == 'PENDING' else 'PENDING'
+    if toggled_status=='COMPLETED':
+        cursor.execute("UPDATE tasks SET status = %s, completed_on= NOW() WHERE id = %s", (toggled_status,id))
+    else:
+        cursor.execute("UPDATE tasks SET status = %s, completed_on= NULL WHERE id = %s", (toggled_status,id))
+    '''
+    conn.commit()
+    conn.close()
+    # for displaying the table again with updated values:- status and cmpltd_on
+    return redirect('/')
 
 # EDIT TASK - Show form OR save changes
 @app.route('/edit/<int:id>', methods=['GET', 'POST'])
